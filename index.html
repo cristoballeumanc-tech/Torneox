@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clásico de los Lunes – Todos Contra Todos (7 parejas)</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --text:#eaf2ff;
+      --muted:#9fb0c8;
+      --green:#39ff88;
+      --red:#ff4d6d;
+      --line:rgba(255,255,255,.08);
+      --shadow: 0 14px 38px rgba(0,0,0,.45);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1100px 600px at 20% -10%, rgba(57,255,136,.18), transparent 55%),
+                  radial-gradient(900px 500px at 90% 0%, rgba(255,77,109,.12), transparent 45%),
+                  var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding:22px 16px 10px;
+      position:sticky; top:0;
+      background: linear-gradient(to bottom, rgba(11,15,20,.92), rgba(11,15,20,.65), rgba(11,15,20,0));
+      backdrop-filter: blur(10px);
+      z-index: 20;
+    }
+    .wrap{max-width:1100px;margin:0 auto}
+    .topbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .brand{display:flex;gap:12px;align-items:center}
+    .badge{
+      width:44px;height:44px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(57,255,136,.22), rgba(57,255,136,.05));
+      border:1px solid rgba(57,255,136,.35);
+      display:grid;place-items:center;
+      box-shadow: var(--shadow);
+      flex:0 0 auto;
+    }
+    .badge span{font-size:22px}
+    h1{margin:0;font-size:18px;letter-spacing:.3px}
+    .sub{margin:2px 0 0;color:var(--muted);font-size:12.8px}
+    .pillrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .pill{
+      padding:8px 10px;border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(16,24,38,.72);
+      font-size:12px;color:var(--muted);
+      display:flex;gap:8px;align-items:center;
+    }
+    .pill b{color:var(--text);font-weight:650}
+    main{padding:10px 16px 34px}
+    .grid{display:grid;gap:14px;grid-template-columns:1fr}
+    @media(min-width:960px){ .grid{grid-template-columns: 1.1fr .9fr} }
+    .card{
+      background: linear-gradient(180deg, rgba(16,24,38,.85), rgba(16,24,38,.62));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 14px 10px;
+      border-bottom:1px solid var(--line);
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    }
+    .card .hd h2{margin:0;font-size:14px;letter-spacing:.3px}
+    .card .hd .hint{color:var(--muted);font-size:12px}
+    .card .bd{padding:14px}
+    .pairs{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:560px){ .pairs{grid-template-columns: 1fr 1fr} }
+    .pair{
+      padding:12px;border:1px solid var(--line);border-radius:14px;
+      background: rgba(15,23,36,.65);
+      display:flex;gap:10px;align-items:center;justify-content:space-between;
+    }
+    .pnum{
+      width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+      border:1px solid rgba(57,255,136,.35);color:var(--green);
+      background: rgba(57,255,136,.08);font-weight:750;flex:0 0 auto;
+    }
+    .names{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .names b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .names span{font-size:12px;color:var(--muted)}
+    .btnrow{display:flex;gap:8px;flex-wrap:wrap}
+    button{
+      appearance:none;border:none;cursor:pointer;border-radius:12px;padding:10px 12px;
+      background: rgba(57,255,136,.12);color: var(--text);
+      border:1px solid rgba(57,255,136,.35);font-weight:650;
+    }
+    button.secondary{background: rgba(255,255,255,.05);border:1px solid var(--line);color: var(--muted);font-weight:600}
+    button.danger{background: rgba(255,77,109,.10);border:1px solid rgba(255,77,109,.35)}
+    button:active{transform: translateY(1px)}
+    .timer{display:grid;gap:10px}
+    .clock{
+      display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      border:1px solid var(--line);border-radius:16px;padding:12px;background: rgba(15,23,36,.65);
+    }
+    .time{
+      font-variant-numeric: tabular-nums;letter-spacing:.8px;font-size:36px;font-weight:800;
+      color: var(--green);line-height:1;
+    }
+    .smallmuted{color:var(--muted);font-size:12px}
+    .progress{height:10px;border-radius:999px;background: rgba(255,255,255,.06);border:1px solid var(--line);overflow:hidden}
+    .bar{height:100%;width:0%;background: linear-gradient(90deg, rgba(57,255,136,.9), rgba(57,255,136,.35))}
+    .mono{font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;}
+    .fixture{display:grid;gap:12px}
+    .round{
+      border:1px solid var(--line);border-radius:16px;background: rgba(15,23,36,.65);overflow:hidden;
+    }
+    .round .rhd{
+      padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      border-bottom:1px solid rgba(255,255,255,.06);background: rgba(255,255,255,.03);
+    }
+    .round .rhd b{font-size:12.8px}
+    .matches{padding:10px 12px; display:grid; gap:10px}
+    .match{
+      display:grid;grid-template-columns: 1fr auto 1fr auto;
+      gap:8px;align-items:center;border:1px solid rgba(255,255,255,.06);
+      border-radius:14px;padding:10px;background: rgba(0,0,0,.18);
+    }
+    .team{min-width:0;display:flex;flex-direction:column;gap:2px}
+    .team span{color:var(--muted);font-size:11px}
+    .team b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .vs{color:var(--muted);font-weight:800}
+    .score{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+    input[type="number"]{
+      width:62px;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);color: var(--text);outline:none;font-weight:650;
+    }
+    table{
+      width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;
+      border:1px solid var(--line);background: rgba(15,23,36,.65);
+    }
+    th, td{padding:10px 8px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;vertical-align:middle}
+    th{color:var(--muted);font-weight:700;background: rgba(255,255,255,.03)}
+    tr:last-child td{border-bottom:none}
+    .kpi{display:flex;gap:10px;flex-wrap:wrap}
+    .glow{box-shadow: 0 0 0 1px rgba(57,255,136,.15), 0 0 24px rgba(57,255,136,.15)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <div class="badge"><span>🎾</span></div>
+          <div>
+            <h1>Clásico de los Lunes – 5ta</h1>
+            <div class="sub">Todos contra todos (7 parejas) · 3 canchas · 1 descansa por ronda</div>
+          </div>
+        </div>
+        <div class="pillrow">
+          <div class="pill"><span>💰</span><b>$5.000</b><span>por jugador</span></div>
+          <div class="pill"><span>👥</span><b>7</b><span>parejas</span></div>
+          <div class="pill"><span>🏟️</span><b>3</b><span>canchas</span></div>
+          <div class="pill"><span>⏱️</span><b>25 min</b><span>por ronda</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="grid">
+        <section class="card">
+          <div class="hd">
+            <h2>✅ Parejas</h2>
+            <div class="hint">Anota los games en el fixture y se actualiza el ranking</div>
+          </div>
+          <div class="bd">
+            <div class="pairs" id="pairs"></div>
+            <div style="height:12px"></div>
+            <div class="btnrow">
+              <button class="danger" id="clearAll">🗑️ Borrar resultados</button>
+              <button class="secondary" id="collapseAll">🧾 Contraer/Expandir rondas</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="hd">
+            <h2>⏱️ Temporizador (25:00)</h2>
+            <div class="hint">Rondas 1–7</div>
+          </div>
+          <div class="bd timer">
+            <div class="clock glow">
+              <div>
+                <div class="smallmuted">Ronda actual</div>
+                <div class="mono" style="font-size:14px;font-weight:800" id="roundLabel">Ronda 1 / 7</div>
+              </div>
+              <div class="time mono" id="time">25:00</div>
+            </div>
+            <div class="progress"><div class="bar" id="bar"></div></div>
+            <div class="btnrow">
+              <button id="startPause">▶ Iniciar</button>
+              <button class="secondary" id="reset">↺ Reiniciar</button>
+              <button class="secondary" id="nextRound">⏭️ Siguiente ronda</button>
+            </div>
+            <div class="kpi">
+              <div class="pill"><span>📊</span><b id="playedKpi">0</b><span>partidos con score</span></div>
+              <div class="pill"><span>🏆</span><b id="leaderKpi">—</b><span>líder</span></div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="card" style="grid-column:1 / -1;">
+          <div class="hd">
+            <h2>📅 Fixture + 📈 Ranking</h2>
+            <div class="hint">3 partidos por ronda · 1 descansa</div>
+          </div>
+          <div class="bd">
+            <div class="fixture" id="fixture"></div>
+            <div style="height:14px"></div>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:46px">#</th>
+                  <th>Pareja</th>
+                  <th class="mono" style="width:70px">PJ</th>
+                  <th class="mono" style="width:70px">PG</th>
+                  <th class="mono" style="width:70px">PP</th>
+                  <th class="mono" style="width:70px">GF</th>
+                  <th class="mono" style="width:70px">GC</th>
+                  <th class="mono" style="width:70px">DG</th>
+                  <th class="mono" style="width:78px">PTS</th>
+                </tr>
+              </thead>
+              <tbody id="rankingBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const TEAMS = [
+      { id: 1, name: "Juan Carlos – Alberto" },
+      { id: 2, name: "Ricardo – Gustavo" },
+      { id: 3, name: "Erik – Alex" },
+      { id: 4, name: "Christian – José Luis" },
+      { id: 5, name: "Alejandro – Manuel" },
+      { id: 6, name: "Abraham – Sam" },
+      { id: 7, name: "Micha – Wlady" },
+    ];
+
+    // Fixture (7 rondas) basado en lo que definimos
+    const SCHEDULE = [
+      { round: 1, courts: [[2,7],[3,6],[4,5]], bye: 1 },
+      { round: 2, courts: [[1,7],[2,5],[3,4]], bye: 6 },
+      { round: 3, courts: [[1,6],[7,5],[2,4]], bye: 3 },
+      { round: 4, courts: [[1,3],[6,5],[7,4]], bye: 2 },
+      { round: 5, courts: [[1,2],[3,5],[6,4]], bye: 7 },
+      { round: 6, courts: [[1,4],[2,6],[3,7]], bye: 5 },
+      { round: 7, courts: [[1,5],[4,2],[6,7]], bye: 3 },
+    ];
+
+    const KEY = "plc_7_rr_scores_v1";
+    const TIMER_KEY = "plc_7_rr_timer_v1";
+    const ROUND_KEY = "plc_7_rr_round_v1";
+
+    function teamName(id){ return TEAMS.find(t=>t.id===id)?.name || ("Pareja "+id); }
+
+    // Parejas UI
+    const pairsEl = document.getElementById("pairs");
+    TEAMS.forEach((t) => {
+      const [a,b] = t.name.split(" – ");
+      const div = document.createElement("div");
+      div.className = "pair";
+      div.innerHTML = `<div class="pnum">${t.id}</div><div class="names"><b>${a}</b><span>${b}</span></div>`;
+      pairsEl.appendChild(div);
+    });
+
+    // Storage
+    function loadScores(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+    function saveScores(obj){ localStorage.setItem(KEY, JSON.stringify(obj)); }
+    function scoreKey(r, c){ return `r${r}_c${c}`; }
+
+    // Fixture
+    const fixtureEl = document.getElementById("fixture");
+    let collapsed = false;
+
+    function renderFixture(){
+      const scores = loadScores();
+      fixtureEl.innerHTML = "";
+      SCHEDULE.forEach((r) => {
+        const round = document.createElement("div");
+        round.className = "round";
+        round.dataset.round = r.round;
+        round.innerHTML = `
+          <div class="rhd">
+            <b>Ronda ${r.round} / 7</b>
+            <span class="hint">Descansa: Pareja ${r.bye} (${teamName(r.bye).split(" – ")[0]})</span>
+          </div>
+          <div class="matches" style="${collapsed ? "display:none":""}"></div>
+        `;
+        const matchesEl = round.querySelector(".matches");
+        r.courts.forEach((pair, idx) => {
+          const [A,B] = pair;
+          const k = scoreKey(r.round, idx+1);
+          const saved = scores[k] || {a:"", b:""};
+          const match = document.createElement("div");
+          match.className = "match";
+          match.innerHTML = `
+            <div class="team"><span>Cancha ${idx+1} · Pareja ${A}</span><b>${teamName(A)}</b></div>
+            <div class="vs">vs</div>
+            <div class="team"><span>Cancha ${idx+1} · Pareja ${B}</span><b>${teamName(B)}</b></div>
+            <div class="score">
+              <input inputmode="numeric" type="number" min="0" step="1" placeholder="GF" value="${saved.a}" data-k="${k}" data-side="a">
+              <input inputmode="numeric" type="number" min="0" step="1" placeholder="GF" value="${saved.b}" data-k="${k}" data-side="b">
+            </div>
+          `;
+          matchesEl.appendChild(match);
+        });
+        fixtureEl.appendChild(round);
+      });
+
+      fixtureEl.querySelectorAll('input[type="number"]').forEach(inp => {
+        inp.addEventListener("input", (e) => {
+          const scores = loadScores();
+          const k = e.target.dataset.k;
+          scores[k] = scores[k] || {a:"", b:""};
+          scores[k][e.target.dataset.side] = e.target.value === "" ? "" : String(Math.max(0, parseInt(e.target.value,10) || 0));
+          saveScores(scores);
+          recomputeRanking();
+        });
+      });
+    }
+
+    // Ranking
+    function recomputeRanking(){
+      const scores = loadScores();
+      const stats = {};
+      TEAMS.forEach(t => stats[t.id] = { id:t.id, name:t.name, pj:0, pg:0, pp:0, gf:0, gc:0, pts:0 });
+      let played = 0;
+
+      SCHEDULE.forEach((r) => {
+        r.courts.forEach((pair, idx) => {
+          const [A,B] = pair;
+          const k = scoreKey(r.round, idx+1);
+          const s = scores[k];
+          if(!s) return;
+          const a = s.a === "" ? null : parseInt(s.a,10);
+          const b = s.b === "" ? null : parseInt(s.b,10);
+          if(a === null || b === null || Number.isNaN(a) || Number.isNaN(b)) return;
+
+          played++;
+          stats[A].pj++; stats[B].pj++;
+          stats[A].gf += a; stats[A].gc += b;
+          stats[B].gf += b; stats[B].gc += a;
+
+          if(a > b){ stats[A].pg++; stats[B].pp++; stats[A].pts += 2; }
+          else if(b > a){ stats[B].pg++; stats[A].pp++; stats[B].pts += 2; }
+          else { stats[A].pts += 1; stats[B].pts += 1; }
+        });
+      });
+
+      const arr = Object.values(stats).map(x => ({...x, dg: x.gf - x.gc}));
+      arr.sort((x,y) => (y.pts-x.pts) || (y.dg-x.dg) || (y.gf-x.gf) || (x.id-y.id));
+
+      const body = document.getElementById("rankingBody");
+      body.innerHTML = "";
+      arr.forEach((t, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="mono"><b>${idx+1}</b></td>
+          <td>${t.name}</td>
+          <td class="mono">${t.pj}</td>
+          <td class="mono">${t.pg}</td>
+          <td class="mono">${t.pp}</td>
+          <td class="mono">${t.gf}</td>
+          <td class="mono">${t.gc}</td>
+          <td class="mono">${t.dg}</td>
+          <td class="mono"><b>${t.pts}</b></td>
+        `;
+        body.appendChild(tr);
+      });
+
+      document.getElementById("playedKpi").textContent = played;
+      document.getElementById("leaderKpi").textContent = arr[0]?.name ? arr[0].name.split(" – ")[0] : "—";
+    }
+
+    // Timer
+    const TOTAL = 25 * 60;
+    let remaining = TOTAL;
+    let running = false;
+    let tHandle = null;
+
+    function loadTimer(){
+      try{
+        const saved = JSON.parse(localStorage.getItem(TIMER_KEY));
+        if(saved && typeof saved.remaining === "number"){
+          remaining = Math.max(0, Math.min(TOTAL, saved.remaining));
+        }
+      }catch(e){}
+      const savedRound = parseInt(localStorage.getItem(ROUND_KEY) || "1", 10);
+      setRoundLabel(Number.isFinite(savedRound) ? savedRound : 1);
+    }
+    function saveTimer(){ localStorage.setItem(TIMER_KEY, JSON.stringify({remaining})); }
+
+    function fmt(sec){
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+    }
+    function renderTimer(){
+      document.getElementById("time").textContent = fmt(remaining);
+      const pct = ((TOTAL - remaining) / TOTAL) * 100;
+      document.getElementById("bar").style.width = pct.toFixed(2) + "%";
+    }
+    function tick(){
+      if(!running) return;
+      remaining = Math.max(0, remaining - 1);
+      saveTimer(); renderTimer();
+      if(remaining === 0){
+        pauseTimer();
+        alert("⏱️ ¡Ronda terminada! (25:00)");
+      }
+    }
+    function startTimer(){
+      if(running) return;
+      running = true;
+      document.getElementById("startPause").textContent = "⏸ Pausar";
+      tHandle = setInterval(tick, 1000);
+    }
+    function pauseTimer(){
+      running = false;
+      document.getElementById("startPause").textContent = "▶ Iniciar";
+      if(tHandle) clearInterval(tHandle);
+      tHandle = null;
+    }
+    function resetTimer(){
+      pauseTimer();
+      remaining = TOTAL;
+      saveTimer();
+      renderTimer();
+    }
+    function setRoundLabel(round){
+      const max = 7;
+      const r = Math.max(1, Math.min(max, round));
+      localStorage.setItem(ROUND_KEY, String(r));
+      document.getElementById("roundLabel").textContent = `Ronda ${r} / ${max}`;
+    }
+    function nextRound(){
+      const cur = parseInt(localStorage.getItem(ROUND_KEY) || "1", 10) || 1;
+      const next = cur >= 7 ? 1 : cur + 1;
+      setRoundLabel(next);
+      resetTimer();
+      const el = document.querySelector(`.round[data-round="${next}"]`);
+      if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    document.getElementById("startPause").addEventListener("click", () => running ? pauseTimer() : startTimer());
+    document.getElementById("reset").addEventListener("click", resetTimer);
+    document.getElementById("nextRound").addEventListener("click", nextRound);
+
+    document.getElementById("collapseAll").addEventListener("click", () => { collapsed = !collapsed; renderFixture(); });
+
+    document.getElementById("clearAll").addEventListener("click", () => {
+      if(confirm("¿Seguro que quieres borrar TODOS los resultados y reiniciar el timer?")){
+        localStorage.removeItem(KEY);
+        localStorage.removeItem(TIMER_KEY);
+        localStorage.removeItem(ROUND_KEY);
+        remaining = TOTAL;
+        setRoundLabel(1);
+        renderFixture();
+        recomputeRanking();
+        renderTimer();
+        pauseTimer();
+      }
+    });
+
+    loadTimer();
+    renderFixture();
+    recomputeRanking();
+    renderTimer();
+  </script>
+</body>
+</html>
